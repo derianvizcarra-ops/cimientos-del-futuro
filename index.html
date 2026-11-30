@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cimientos del Futuro — Revista Universitaria de Ingeniería y Desarrollo Sostenible</title>
+  <meta name="description" content="Revista digital académica del Grupo 3 (EPIC - Comunicación II, Universidad Privada de Tacna, 2026) con ensayos críticos sobre los ODS 6, 9 y 11.">
+
+  <!-- Tipografías editoriales (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra superior de progreso de lectura -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       BARRA SUPERIOR DE HERRAMIENTAS (TOPBAR)
+       ========================================================= -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación">☰</button>
+      <button class="brand-btn" data-goto="1" type="button">
+        <span class="brand-title">Cimientos del Futuro</span>
+        <span class="brand-sub">UPT · EPIC · Edición 2026</span>
+      </button>
+    </div>
+
+    <div class="topbar-controls">
+      <button class="tool-btn hide-sm" id="fontDec" type="button" title="Reducir tamaño de letra">A-</button>
+      <button class="tool-btn hide-sm" id="fontReset" type="button" title="Restablecer tamaño de letra">A</button>
+      <button class="tool-btn hide-sm" id="fontInc" type="button" title="Aumentar tamaño de letra">A+</button>
+      <button class="tool-btn" id="themeToggle" type="button" title="Cambiar modo claro/oscuro">☾ Oscuro</button>
+      <button class="tool-btn primary-action" id="printBtn" type="button" title="Imprimir o guardar en PDF">⎙ <span class="hide-sm">PDF</span></button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MENÚ LATERAL INTERACTIVO (SIDEBAR)
+       ========================================================= -->
+  <aside class="sidebar" id="sidebar" aria-label="Índice y navegación de la revista">
+    <div class="sidebar-header">
+      <div>
+        <div class="sidebar-kicker">Revista Digital · Grupo 3</div>
+        <h2 class="sidebar-title">Cimientos del Futuro</h2>
+        <p class="sidebar-edition">Comunicación II · Año 2026</p>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Cerrar menú">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">Secciones editoriales</div>
+      <button class="nav-btn active" data-goto="1" type="button">
+        <span class="nav-num">01</span>
+        <span class="nav-text">
+          <span class="nav-author">Portada</span>
+          <span class="nav-topic">Edición Especial 2026</span>
+        </span>
+      </button>
+      <button class="nav-btn" data-goto="2" type="button">
+        <span class="nav-num">02</span>
+        <span class="nav-text">
+          <span class="nav-author">Índice General</span>
+          <span class="nav-topic">Autores, ensayos y páginas</span>
+        </span>
+      </button>
+      <button class="nav-btn" data-goto="3" type="button">
+        <span class="nav-num">03</span>
+        <span class="nav-text">
+          <span class="nav-author">Presentación</span>
+          <span class="nav-topic">Contexto y enfoque editorial</span>
+        </span>
+      </button>
+
+      <div class="nav-group-label">ODS 6 · Agua y Saneamiento</div>
+      <button class="nav-btn" data-goto="4" type="button">
+        <span class="nav-num">04</span>
+        <span class="nav-text">
+          <span class="nav-author">Derian Vizcarra</span>
+          <span class="nav-topic">Corporaciones y crisis hídrica</span>
+        </span>
+      </button>
+      <button class="nav-btn" data-goto="5" type="button">
+        <span class="nav-num">05</span>
+        <span class="nav-text">
+          <span class="nav-author">Máximo Salas</span>
+          <span class="nav-topic">Privatización del agua y EPS</span>
+        </span>
+      </button>
+      <button class="nav-btn" data-goto="6" type="button">
+        <span class="nav-num">06</span>
+        <span class="nav-text">
+          <span class="nav-author">José Coaquira</span>
+          <span class="nav-topic">Inversión hídrica en Tacna</span>
+        </span>
+      </button>
+
+      <div class="nav-group-label">ODS 9 · Industria e Innovación</div>
+      <button class="nav-btn" data-goto="7" type="button">
+        <span class="nav-num">07</span>
+        <span class="nav-text">
+          <span class="nav-author">Carlos Pizarro</span>
+          <span class="nav-topic">Ferrocarril Tacna-Arica</span>
+        </span>
+      </button>
+      <button class="nav-btn" data-goto="8" type="button">
+        <span class="nav-num">08</span>
+        <span class="nav-text">
+          <span class="nav-author">Ramces Layme</span>
+          <span class="nav-topic">Apoyo financiero a las PyMES</span>
+        </span>
+      </button>
+      <button class="nav-btn" data-goto="9" type="button">
+        <span class="nav-num">09</span>
+        <span class="nav-text">
+          <span class="nav-author">Andrés Mamani</span>
+          <span class="nav-topic">Regulación de IA y empleo</span>
+        </span>
+      </button>
+
+      <div class="nav-group-label">ODS 11 · Ciudades Sostenibles</div>
+      <button class="nav-btn" data-goto="10" type="button">
+        <span class="nav-num">10</span>
+        <span class="nav-text">
+          <span class="nav-author">Joaquín Castillo</span>
+          <span class="nav-topic">Movilidad sostenible en Tacna</span>
+        </span>
+      </button>
+
+      <div class="nav-group-label">Cierre editorial</div>
+      <button class="nav-btn" data-goto="11" type="button">
+        <span class="nav-num">11</span>
+        <span class="nav-text">
+          <span class="nav-author">Contraportada y Créditos</span>
+          <span class="nav-topic">Equipo editorial EPIC</span>
+        </span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <strong>Universidad Privada de Tacna</strong><br>
+      Escuela Profesional de Ingeniería Civil<br>
+      Estudios Generales · Ciclo II · Sección B
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL DE LA REVISTA (11 PÁGINAS)
+       ========================================================= -->
+  <main class="magazine-main">
+
+    <!-- ==================== PÁGINA 01: PORTADA ==================== -->
+    <section class="magazine-page cover-page active" data-page="1" aria-label="Portada de la revista">
+      <div class="cover-wrapper">
+        <img class="cover-bg-img" src="img/portada.jpg" alt="Portada de la revista Cimientos del Futuro">
+        <div class="cover-gradient" aria-hidden="true"></div>
+
+        <div class="cover-top">
+          <div class="cover-meta-bar">
+            <span>Revista Universitaria de Ingeniería y Desarrollo Sostenible</span>
+            <span class="cover-year">AÑO 2026</span>
+          </div>
+
+          <h1 class="cover-masthead">Cimientos <span>del Futuro</span></h1>
+          <p class="cover-subtitle">
+            Siete ensayos académicos críticos desde la Ingeniería Civil sobre crisis hídrica, infraestructura estratégica, transformación tecnológica y movilidad urbana sostenible.
+          </p>
+        </div>
+
+        <div class="cover-bottom">
+          <div class="cover-headlines">
+            <article class="headline-card">
+              <div class="headline-tag">ODS 6 · Agua Limpia</div>
+              <h3>Crisis hídrica, sanciones corporativas, gestión pública de EPS e inversión en Tacna</h3>
+            </article>
+            <article class="headline-card">
+              <div class="headline-tag">ODS 9 · Infraestructura</div>
+              <h3>Modernización del ferrocarril Tacna-Arica, impulso a las PyMES y regulación de la IA</h3>
+            </article>
+            <article class="headline-card">
+              <div class="headline-tag">ODS 11 · Ciudad Sostenible</div>
+              <h3>Peatonalización y rediseño vial para transformar el centro histórico de Tacna</h3>
+            </article>
+          </div>
+
+          <div class="cover-footer-row">
+            <div class="cover-institution">
+              <strong>Universidad Privada de Tacna · Estudios Generales</strong><br>
+              Comunicación II · Ciclo II · Escuela Profesional de Ingeniería Civil (EPIC) · Grupo 3
+            </div>
+            <div class="cover-actions">
+              <button class="btn-cover-primary" data-goto="2" type="button">Explorar Índice →</button>
+              <button class="btn-cover-secondary" data-goto="3" type="button">Leer Presentación</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 02: ÍNDICE ==================== -->
+    <section class="magazine-page" data-page="2" aria-label="Índice general">
+      <div class="page-folio">
+        <span>Cimientos del Futuro · Edición 2026</span>
+        <span class="folio-num">Página 02</span>
+      </div>
+
+      <div class="page-content">
+        <div class="section-kicker">Navegación editorial</div>
+        <h1 class="section-heading">Índice General</h1>
+        <p class="section-lead">
+          Seleccione cualquier sección o ensayo para ir directamente a su página. Puede filtrar los artículos según el Objetivo de Desarrollo Sostenible (ODS) que abordan.
+        </p>
+
+        <div class="toc-filters" role="group" aria-label="Filtrar ensayos por ODS">
+          <button class="filter-btn active" data-filter="all" type="button">Todos (11 págs.)</button>
+          <button class="filter-btn" data-filter="ods6" type="button">ODS 6 · Agua y Saneamiento</button>
+          <button class="filter-btn" data-filter="ods9" type="button">ODS 9 · Industria e Innovación</button>
+          <button class="filter-btn" data-filter="ods11" type="button">ODS 11 · Ciudades Sostenibles</button>
+        </div>
+
+        <div class="toc-list">
+          <button class="toc-item" data-goto="3" data-ods="editorial" type="button">
+            <div class="toc-page-num"><small>Pág.</small>03</div>
+            <div class="toc-info">
+              <h3>Presentación de la revista: Ingeniería con mirada crítica y sostenible</h3>
+              <div class="toc-author">Comité Editorial — Grupo 3 (EPIC)</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods11">Editorial</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="4" data-ods="ods6" type="button">
+            <div class="toc-page-num"><small>Pág.</small>04</div>
+            <div class="toc-info">
+              <h3>¿Debería el Estado responsabilizar y sancionar estrictamente a las grandes corporaciones por la crisis hídrica, a pesar de la narrativa mediática que culpabiliza al ciudadano común?</h3>
+              <div class="toc-author">Derian André Vizcarra Centón</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods6">ODS 6</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="5" data-ods="ods6" type="button">
+            <div class="toc-page-num"><small>Pág.</small>05</div>
+            <div class="toc-info">
+              <h3>¿Debería el Estado peruano promover la privatización de la gestión del servicio de agua potable y saneamiento en las zonas urbanas para garantizar la sostenibilidad y cobertura universal del servicio?</h3>
+              <div class="toc-author">Máximo Nicolás Salas Bernabe</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods6">ODS 6</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="6" data-ods="ods6" type="button">
+            <div class="toc-page-num"><small>Pág.</small>06</div>
+            <div class="toc-info">
+              <h3>¿Deberían fortalecerse las medidas y las inversiones para garantizar el acceso al agua potable y mejorar el saneamiento en las zonas urbanas de Tacna?</h3>
+              <div class="toc-author">José Mauricio Coaquira Merino</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods6">ODS 6</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="7" data-ods="ods9" type="button">
+            <div class="toc-page-num"><small>Pág.</small>07</div>
+            <div class="toc-info">
+              <h3>¿Debería modernizarse el ferrocarril Tacna-Arica para el transporte de carga y turismo?</h3>
+              <div class="toc-author">Carlos Enós Pizarro Rojas</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods9">ODS 9</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="8" data-ods="ods9" type="button">
+            <div class="toc-page-num"><small>Pág.</small>08</div>
+            <div class="toc-info">
+              <h3>¿Debería el Estado peruano priorizar el apoyo financiero y tecnológico a las PyMES?</h3>
+              <div class="toc-author">Ramces Manuel Layme Calle</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods9">ODS 9</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="9" data-ods="ods9" type="button">
+            <div class="toc-page-num"><small>Pág.</small>09</div>
+            <div class="toc-info">
+              <h3>¿Deberían los Estados implementar restricciones y regulaciones estrictas a la automatización por inteligencia artificial para salvaguardar el empleo juvenil urbano?</h3>
+              <div class="toc-author">Andrés Eduardo Mamani Mamani</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods9">ODS 9</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="10" data-ods="ods11" type="button">
+            <div class="toc-page-num"><small>Pág.</small>10</div>
+            <div class="toc-info">
+              <h3>Peatonalización y movilidad sostenible en el centro histórico de Tacna: una solución integral a la congestión vehicular</h3>
+              <div class="toc-author">Joaquín Esteban Castillo Villalba</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods11">ODS 11</span></div>
+          </button>
+
+          <button class="toc-item" data-goto="11" data-ods="editorial" type="button">
+            <div class="toc-page-num"><small>Pág.</small>11</div>
+            <div class="toc-info">
+              <h3>Contraportada y Créditos del Equipo Editorial</h3>
+              <div class="toc-author">Grupo 3 — Comunicación II · 2026</div>
+            </div>
+            <div class="toc-meta"><span class="ods-badge ods11">Créditos</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 03: PRESENTACIÓN ==================== -->
+    <section class="magazine-page" data-page="3" aria-label="Presentación de la revista">
+      <div class="page-folio">
+        <span>Presentación Editorial</span>
+        <span class="folio-num">Página 03</span>
+      </div>
+
+      <div class="page-content">
+        <div class="section-kicker">Editorial · Año 2026</div>
+        <h1 class="section-heading">Construir con argumentos: los cimientos del desarrollo sostenible</h1>
+
+        <div class="editorial-body">
+          <p>
+            <strong>Cimientos del Futuro</strong> nace en el marco del curso de <em>Comunicación II</em> (Ciclo II, Sección B) de Estudios Generales de la <strong>Universidad Privada de Tacna</strong>, como resultado del trabajo colaborativo de los estudiantes del Grupo 3 de la Escuela Profesional de Ingeniería Civil (EPIC). En un contexto regional y global marcado por la escasez hídrica, las brechas en infraestructura, la irrupción de nuevas tecnologías y el crecimiento urbano desordenado, la formación del ingeniero contemporáneo exige mucho más que destreza técnica: demanda capacidad analítica, rigor investigativo y compromiso ético con la sociedad.
+          </p>
+
+          <p>
+            La finalidad principal de esta revista digital es compilar y difundir siete ensayos académicos argumentativos que examinan problemáticas reales del Perú y de la región Tacna a la luz de la Agenda 2030 de las Naciones Unidas. Cada texto responde a una pregunta controversial mediante tesis explícitas, evidencias documentadas, estrategias de argumentación y contraargumentación, y referencias normalizadas bajo las normas APA (7.ª edición), integrando el ejercicio de la escritura universitaria con el debate ciudadano informado.
+          </p>
+
+          <blockquote class="editorial-highlight">
+            “Una infraestructura verdaderamente sostenible no comienza únicamente en el plano estructural, sino en la solidez crítica con la que comprendemos los derechos sociales, la gestión pública y el impacto ambiental de nuestras decisiones.”
+          </blockquote>
+
+          <div class="ods-axes-grid">
+            <article class="axis-card">
+              <span class="ods-badge ods6">ODS 6 · Págs. 04–06</span>
+              <h4>Agua limpia y saneamiento</h4>
+              <p>
+                Aborda la urgencia hídrica desde tres frentes complementarios: la responsabilidad corporativa y el rol encubridor de los medios, el debate sobre la privatización frente a la modernización de las EPS, y la inversión estratégica en agua potable y saneamiento para Tacna.
+              </p>
+            </article>
+
+            <article class="axis-card">
+              <span class="ods-badge ods9">ODS 9 · Págs. 07–09</span>
+              <h4>Industria, innovación e infraestructura</h4>
+              <p>
+                Examina los motores del desarrollo productivo y tecnológico: la modernización del ferrocarril transfronterizo Tacna-Arica, el respaldo estatal financiero y digital para fortalecer a las PyMES, y la regulación de la inteligencia artificial para proteger el empleo juvenil urbano.
+              </p>
+            </article>
+
+            <article class="axis-card">
+              <span class="ods-badge ods11">ODS 11 · Pág. 10</span>
+              <h4>Ciudades sostenibles</h4>
+              <p>
+                Analiza la saturación vehicular en el centro histórico de Tacna y sustenta cómo el rediseño vial, el transporte público ordenado y la peatonalización con accesibilidad universal devuelven habitabilidad y vitalidad al espacio público.
+              </p>
+            </article>
+          </div>
+
+          <p>
+            La relevancia de los siete temas reunidos radica en su impacto directo sobre la calidad de vida de nuestra comunidad. El agua segura constituye la base sanitaria y económica de una región árida como Tacna; una infraestructura moderna, empresas resilientes y una transición tecnológica justa definen las oportunidades de las nuevas generaciones; y una movilidad urbana centrada en las personas protege el patrimonio y el ambiente. Invitamos a los lectores a recorrer estas páginas con espíritu crítico y a participar activamente en la construcción de una región más justa, resiliente y sostenible.
+          </p>
+        </div>
+
+        <div class="editorial-signature">
+          <div>
+            <strong>Comité Editorial — Grupo 3</strong><br>
+            Escuela Profesional de Ingeniería Civil (EPIC) · UPT
+          </div>
+          <div>Tacna, Perú · Noviembre de 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA 04: ENSAYO 1 (VIZCARRA) ==================== -->
+    <article class="magazine-page" data-page="4" aria-label="Ensayo de Derian André Vizcarra Centón">
+      <div class="page-folio">
+        <span>ODS 6 · Agua Limpia y Saneamiento</span>
+        <span class="folio-num">Página 04</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods6">ODS 6 · Crisis Hídrica y Medios</span>
+          <h1 class="essay-title">¿Debería el Estado responsabilizar y sancionar estrictamente a las grandes corporaciones por la crisis hídrica, a pesar de la narrativa mediática que culpabiliza al ciudadano común?</h1>
+          <div class="author-box">
+            <div class="author-avatar">DV</div>
+            <div>
+              <div class="author-name">Derian André Vizcarra Centón</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/vizcarra-1.jpg" alt="Ilustración editorial sobre la asimetría entre el consumo doméstico y la extracción industrial del agua">
+            <figcaption>
+              <span>Figura 1. Contraste entre el escrutinio mediático al consumo doméstico y el impacto de la extracción industrial masiva.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            La crisis hídrica global exige identificar con precisión a los responsables del agotamiento de las reservas de agua dulce. Actualmente, la evidencia demuestra que las actividades extractivas de las grandes corporaciones industriales constituyen el principal factor del estrés hídrico. Sin embargo, existe una controversia respecto a quién debe asumir la responsabilidad de esta problemática: mientras diversos sectores exigen sanciones drásticas contra la industria por su sobreexplotación, los medios de comunicación masivos promueven la idea de que la culpa y la solución recaen únicamente en los hábitos del consumidor residencial. Frente a esta discusión, se sostiene que el Estado debe sancionar de manera estricta a las corporaciones multinacionales como responsables primarias de la crisis hídrica, desarticulando las narrativas mediáticas que manufacturan el consentimiento para proteger intereses privados. En ese sentido, se analizará la responsabilidad material de la industria, el rol encubridor de los medios privados y el uso del <em>greenwashing</em>.
+          </p>
+
+          <p>
+            En primer lugar, el Estado debe actuar con firmeza regulatoria porque el modelo de extracción industrial y la mercantilización corporativa constituyen los verdaderos causantes del agotamiento y la contaminación de las fuentes de agua dulce. La lógica productiva a gran escala prioriza la rentabilidad inmediata sobre la sostenibilidad de los ecosistemas acuáticos, transformando un recurso vital en una mercancía sujeta a las reglas del mercado. Al operar sin una fiscalización severa, las industrias monopolizan cuencas enteras y alteran el equilibrio hidrológico de las comunidades locales. De acuerdo con Barlow y Clarke (2004), las corporaciones multinacionales se han apropiado progresivamente de los recursos hídricos globales mediante procesos de privatización y extracción intensiva, lo que acelera el deterioro ambiental y profundiza la escasez. Por ejemplo, sectores como la minería a gran escala, la agroindustria intensiva y las embotelladoras de bebidas extraen y contaminan diariamente millones de litros de agua dulce en regiones vulnerables, reduciendo drásticamente su disponibilidad para el consumo humano. En consecuencia, resulta indispensable que el Estado imponga sanciones estrictas sobre el sector industrial, ya que su actividad extractiva representa la raíz material de la crisis hídrica actual.
+          </p>
+
+          <p>
+            En segundo lugar, resulta imperativo rechazar la narrativa que culpabiliza al ciudadano común, ya que los medios de comunicación actúan como empresas privadas que manufacturan el consentimiento social para proteger y encubrir a sus patrocinadores corporativos. Bajo un modelo de negocio sustentado en la venta de espacios publicitarios, las cadenas informativas responden prioritariamente a la exigencia de rentabilidad antes que al interés público. Por ello, las noticias atraviesan filtros editoriales que silencian los daños socioambientales provocados por grandes anunciantes y redirigen la atención hacia conductas individuales de impacto marginal. Según Chomsky y Herman (2001), los medios masivos construyen un consenso artificial mediante filtros estructurales, entre los cuales destaca la dependencia económica respecto de la publicidad corporativa. Asimismo, Ruzzarin (2024) señala que resulta inviable que un medio privado denuncie abiertamente la contaminación de los ríos o el acaparamiento hídrico cuando sus principales patrocinadores pertenecen a esos mismos sectores industriales. ¿Cómo podría esperarse una cobertura imparcial sobre la crisis del agua por parte de empresas mediáticas cuya supervivencia financiera depende de los propios agentes contaminantes? Por consiguiente, desarticular el discurso que responsabiliza al ciudadano común es fundamental para visibilizar los intereses económicos que encubren el daño ambiental corporativo.
+          </p>
+
+          <p>
+            En tercer lugar, las instituciones deben penalizar la manipulación ideológica corporativa, dado que las industrias financian campañas de <em>greenwashing</em> y estudios sesgados con el propósito de desviar la atención y evadir sus responsabilidades legales. Frente a la creciente preocupación social por el deterioro ambiental, diversas corporaciones optan por invertir cuantiosos recursos en estrategias de relaciones públicas en lugar de transformar sus procesos productivos contaminantes. Mediante este lavado de imagen ecológico, proyectan un compromiso ambiental ficticio que confunde a la opinión pública y obstaculiza la aprobación de normativas más estrictas. Al respecto, Vargas (2021) advierte que el <em>greenwashing</em> opera como una táctica deliberada de evasión corporativa basada en narrativas verdes engañosas para simular responsabilidad y eludir el escrutinio estatal. De manera similar a las corporaciones de bebidas que financian estudios sesgados para minimizar los daños del azúcar (Ruzzarin, 2024), diversas industrias extractivas patrocinan informes favorables para ocultar su huella hídrica real. Si el Estado tolera estas prácticas sin sanción, la desinformación se consolidará como norma, las leyes ambientales perderán eficacia y el deterioro de las fuentes hídricas resultará irreversible. De este modo, sancionar la desinformación corporativa constituye una medida necesaria para impedir que las grandes empresas eludan sus obligaciones legales frente a la sociedad.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/vizcarra-2.jpg" alt="Ilustración editorial sobre el greenwashing corporativo y la necesidad de fiscalización estatal">
+            <figcaption>
+              <span>Figura 2. El <em>greenwashing</em> como telón publicitario frente al deterioro hídrico real y la exigencia de fiscalización estatal.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            A pesar de lo expuesto, algunos sectores sostienen que el Estado no debería imponer sanciones estrictas a las corporaciones, pues consideran que la crisis hídrica puede resolverse promoviendo el ahorro doméstico y la conciencia ciudadana. Desde esta perspectiva, endurecer las regulaciones sobre la industria ahuyentaría la inversión privada y frenaría el crecimiento económico; por ello, proponen que la solución más viable radica en fomentar hábitos individuales responsables, como reducir el tiempo en la ducha o cerrar el grifo en los hogares. Si bien es cierto que el uso responsable del agua en los hogares constituye un hábito deseable, ello no significa que el ahorro individual pueda compensar el volumen masivo de extracción y contaminación industrial. Por ejemplo, el esfuerzo anual de miles de familias por ahorrar agua doméstica se ve anulado en cuestión de horas por las descargas contaminantes de una sola operación minera o el consumo intensivo de una planta embotelladora. Además, del mismo modo que intentar vaciar un barco inundado con un balde resulta inútil mientras no se repare la grieta principal del casco, exigir sacrificios al ciudadano común carece de eficacia si no se frena la sobreexplotación corporativa. Por lo tanto, resulta imprescindible que el Estado responsabilice y sancione rigurosamente a las grandes corporaciones, desmontando los discursos que trasladan indebidamente el peso de la crisis hídrica hacia la población civil.
+          </p>
+
+          <p>
+            En conclusión, resulta urgente que el Estado imponga sanciones rigurosas sobre las grandes corporaciones como principales responsables de la crisis del agua, desmontando al mismo tiempo el discurso mediático que fabrica consensos artificiales para encubrir intereses privados. A lo largo de este ensayo se ha demostrado que la extracción industrial desmedida constituye la causa material del agotamiento hídrico, que los medios privados responden a intereses comerciales que protegen a sus patrocinadores y que estrategias como el <em>greenwashing</em> buscan eludir el marco legal mediante desinformación. Asimismo, aunque algunos sectores defienden que el ahorro doméstico ciudadano bastaría para resolver el problema sin frenar la inversión privada, se evidenció que el impacto residencial resulta mínimo frente a la sobreexplotación corporativa. Por ello, enfrentar la escasez de agua dulce demanda superar las campañas superficiales y exigir una fiscalización estatal efectiva que proteja el bien común por encima de la rentabilidad empresarial. Después de todo, ¿hasta cuándo la sociedad permitirá que la manipulación informativa desvíe la mirada mientras las grandes industrias agotan un recurso indispensable para la vida?
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Barlow, M. y Clarke, T. (2004). <em>El oro azul: Las corporaciones multinacionales y la crisis mundial del agua</em>. Paidós.</li>
+            <li>Chomsky, N. y Herman, E. S. (2001). <em>Los guardianes de la libertad: Propaganda, información y consenso en los medios de comunicación de masas</em>. Crítica.</li>
+            <li>Ruzzarin, D. [Señal Colombia]. (6 de diciembre de 2024). <em>Conferencia en vivo con Diego Ruzzarin: Manufactura del Consentimiento</em> [Archivo de Vídeo]. YouTube. <a href="https://www.youtube.com/live/c-Fkac4w5_k" target="_blank" rel="noopener noreferrer">https://www.youtube.com/live/c-Fkac4w5_k</a></li>
+            <li>Vargas, L. (2021). El <em>greenwashing</em> y la responsabilidad corporativa: tácticas de evasión en la crisis ambiental. <em>Revista de Sostenibilidad Global</em>, <em>15</em>(2), 45–62.</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== PÁGINA 05: ENSAYO 2 (SALAS) ==================== -->
+    <article class="magazine-page" data-page="5" aria-label="Ensayo de Máximo Nicolás Salas Bernabe">
+      <div class="page-folio">
+        <span>ODS 6 · Agua Limpia y Saneamiento</span>
+        <span class="folio-num">Página 05</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods6">ODS 6 · Gestión Pública del Agua</span>
+          <h1 class="essay-title">¿Debería el Estado peruano promover la privatización de la gestión del servicio de agua potable y saneamiento en las zonas urbanas para garantizar la sostenibilidad y cobertura universal del servicio?</h1>
+          <div class="author-box">
+            <div class="author-avatar">MS</div>
+            <div>
+              <div class="author-name">Máximo Nicolás Salas Bernabe</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/salas-1.jpg" alt="Ilustración editorial sobre la mercantilización del agua y la exclusión de zonas periurbanas">
+            <figcaption>
+              <span>Figura 1. La mercantilización del agua potable prioriza la rentabilidad y agrava la brecha en zonas periurbanas vulnerables.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            En el Perú, más del 30% del agua potable producida se pierde por fugas y deficiencias comerciales, según la SUNASS (2022), lo que evidencia la ineficiencia de varias EPS municipales y la discontinuidad del servicio. Mientras algunos sostienen que la privatización garantizaría un acceso universal y eficiente, otros advierten que mercantiliza un derecho humano y encarece las tarifas para los hogares de menores ingresos. Frente a ello, el Estado peruano no debería promover la privatización de la gestión del agua potable y saneamiento en las zonas urbanas, ya que esta medida convierte un derecho humano esencial en un bien mercantilizable, elevando los costos para la población más vulnerable y sin garantizar la expansión equitativa de la infraestructura. Para sustentarlo, se analizarán el aumento de tarifas en los hogares vulnerables, el incumplimiento del ODS 6 y la viabilidad de modernizar las EPS desde la gestión pública.
+          </p>
+
+          <p>
+            En primer lugar, la entrega de la gestión de las EPS al sector privado incrementa los costos tarifarios del servicio y genera barreras económicas que afectan directamente el presupuesto de las familias vulnerables periurbanas. Para estos hogares, el agua es un gasto básico que no puede reducirse ni sustituirse, por lo que cualquier aumento de la tarifa pesa más sobre sus escasos ingresos. Además, una empresa privada necesita recuperar su inversión y obtener ganancias, y la tarifa es la vía más directa para lograrlo. Según Castro y Belli (2021), en la mayoría de los casos de concesión privada analizados en América Latina las tarifas aumentaron significativamente sin que se garantizara la expansión de la red de alcantarillado en las zonas periurbanas excluidas. Si esta situación se repitiera en las zonas urbanas del Perú, las familias vulnerables terminarían pagando más por un servicio que seguiría sin llegar a todos, con lo que la desigualdad en el suministro de agua se profundizaría. En consecuencia, la privatización de la gestión de las EPS no representa una solución para los hogares de menores ingresos, pues eleva el costo del servicio sin asegurar su ampliación.
+          </p>
+
+          <p>
+            En segundo lugar, la privatización vulnera el marco normativo internacional del ODS 6 al supeditar la cobertura del servicio al criterio de rentabilidad económica en lugar del principio de equidad y de derecho humano fundamental. El ODS 6 plantea que el acceso al agua y al saneamiento debe ser asequible y alcanzar a toda la población, sin importar su capacidad de pago. Sin embargo, cuando un operador privado decide dónde invertir, tiende a priorizar los sectores de mayor rentabilidad financiera, con lo que las zonas periurbanas más vulnerables quedan rezagadas. De acuerdo con Naciones Unidas (2020), la mercantilización del agua puede entrar en conflicto directo con el principio de asequibilidad del ODS 6, por lo que el agua debe tratarse prioritariamente como un bien público y un derecho humano fundamental, y no como una mercancía sujeta a ganancias corporativas. A ello se suma lo hallado por Castro y Belli (2021): las concesiones analizadas no garantizaron la expansión de la red en zonas periurbanas excluidas. ¿Puede hablarse de cobertura universal si el servicio solo llega allí donde resulta rentable? Por lo tanto, someter la cobertura del servicio a la lógica de la ganancia contradice el ODS 6 y debilita el acceso al agua como derecho humano.
+          </p>
+
+          <p>
+            Finalmente, la solución a la crisis de cobertura e ineficiencia del agua potable no radica en la transferencia de activos al sector privado, sino en la reestructuración, modernización y profesionalización técnica de la administración pública de las EPS bajo la supervisión del Estado. Las EPS municipales presentan problemas reales de corrupción, deficiencia técnica y mala administración de los recursos, pero estas fallas son de gestión y pueden corregirse con reformas estructurales y una mayor fiscalización del Estado, sin necesidad de vender el recurso al sector privado. El Ministerio de Vivienda, Construcción y Saneamiento (MVCS, 2023) lo respalda en su Plan Nacional de Saneamiento 2021-2026, que propone fortalecer la gestión pública de las EPS mediante la profesionalización de las directivas, la integración de prestadores y el financiamiento público condicionado al cumplimiento de metas de eficiencia. Estas reformas atienden problemas como el que describe la SUNASS (2022), según la cual más del 30% del agua potable producida se pierde por fugas y deficiencias comerciales. En general, las deficiencias de las EPS responden a la forma en que se administran y no al hecho de ser públicas, por lo que la modernización desde la gestión pública resulta viable y preferible a la privatización.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/salas-2.jpg" alt="Ilustración editorial sobre la modernización pública y la distribución equitativa del agua potable">
+            <figcaption>
+              <span>Figura 2. La modernización técnica y la fiscalización estatal permiten reparar fugas y ampliar la cobertura sin mercantilizar el recurso.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            A pesar de lo expuesto, algunas personas sostienen que la privatización permitiría superar la ineficiencia de las EPS, pues los operadores privados aportarían capital, tecnología y una administración empresarial libres de la corrupción y la deficiencia técnica que afectan a las EPS municipales. Desde esta perspectiva, si el Estado no ha logrado reducir las pérdidas de agua ni mejorar el servicio con sus propios medios, la concesión de la gestión sería la salida más rápida para lograr un servicio eficiente y continuo. Es cierto que las EPS enfrentan serias deficiencias, como la pérdida de más del 30% del agua potable producida (SUNASS, 2022); sin embargo, esta postura confunde el problema con su causa: la ineficiencia proviene de fallas de gestión que pueden corregirse con reformas y fiscalización, tal como propone el MVCS (2023). Por ejemplo, según Castro y Belli (2021), en la mayoría de las concesiones privadas de América Latina las tarifas aumentaron significativamente sin que se garantizara la expansión de la red en zonas periurbanas, es decir, la promesa de eficiencia no se tradujo en mayor equidad. Del mismo modo que una vivienda con filtraciones se repara sin necesidad de venderla a quien cobre por habitarla, una empresa de agua con fugas puede mejorarse sin entregar un derecho esencial a una lógica de lucro. Por lo tanto, reconocer las deficiencias de las EPS no justifica la privatización: lo que el Perú necesita es modernizar la gestión pública del agua para garantizar un servicio asequible y universal.
+          </p>
+
+          <p>
+            En síntesis, el Estado peruano debe mantener bajo control público la gestión del agua potable y el saneamiento urbanos y modernizarla, en lugar de privatizarla, porque convertir un derecho esencial en negocio encarece el servicio para los más vulnerables y no asegura que la red llegue a todos. En este ensayo se ha demostrado que entregar las EPS a operadores privados tiende a elevar las tarifas y a afectar a las familias periurbanas, que supeditar la cobertura a la rentabilidad contradice el ODS 6 y que la salida está en modernizar la gestión pública con profesionalización y fiscalización. Asimismo, se ha evidenciado que, aunque algunos sostienen que los operadores privados aportarían la eficiencia que las EPS no logran, esas deficiencias son fallas de gestión que pueden corregirse sin convertir el agua en un negocio. En este sentido, Naciones Unidas (2020) recuerda que el agua debe tratarse ante todo como un bien público y un derecho humano fundamental, y no como una mercancía sujeta a ganancias corporativas. Así como una ciudad no condiciona el alumbrado de sus calles a lo que cada vecino pueda pagar, el agua tampoco debería llegar solo a quienes pueden costearla, pues garantizarla para todos es la base de una sociedad más justa.
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Castro, J. E. (2007). La privatización de los servicios de agua y saneamiento en América Latina. <em>Nueva Sociedad</em>, (207), 93–112. <a href="https://www.nuso.org/articulo/la-privatizacion-de-los-servicios-de-agua-y-saneamiento-en-america-latina/" target="_blank" rel="noopener noreferrer">https://www.nuso.org/articulo/la-privatizacion-de-los-servicios-de-agua-y-saneamiento-en-america-latina/</a></li>
+            <li>Heller, L. (2020). <em>Los derechos humanos y la privatización de los servicios de agua y saneamiento</em> (Documento A/75/208). Asamblea General de las Naciones Unidas. <a href="https://www.ohchr.org/es/documents/thematic-reports/a75208-human-rights-and-privatization-water-and-sanitation-services" target="_blank" rel="noopener noreferrer">https://www.ohchr.org/es/documents/thematic-reports/a75208-human-rights-and-privatization-water-and-sanitation-services</a></li>
+            <li>Ministerio de Vivienda, Construcción y Saneamiento. (2021). <em>Plan Nacional de Saneamiento 2022–2026</em> (Resolución Ministerial N.° 399-2021-VIVIENDA). Gobierno del Perú. <a href="https://www.gob.pe/institucion/vivienda/informes-publicaciones/2586305-plan-nacional-de-saneamiento-2022-2026" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/vivienda/informes-publicaciones/2586305-plan-nacional-de-saneamiento-2022-2026</a></li>
+            <li>Superintendencia Nacional de Servicios de Saneamiento. (2022). <em>Benchmarking regulatorio de las empresas prestadoras 2022 (datos 2021)</em>. Gobierno del Perú. <a href="https://www.gob.pe/institucion/sunass/colecciones/27838-benchmarking-regulatorio-sunass" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/sunass/colecciones/27838-benchmarking-regulatorio-sunass</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== PÁGINA 06: ENSAYO 3 (COAQUIRA) ==================== -->
+    <article class="magazine-page" data-page="6" aria-label="Ensayo de José Mauricio Coaquira Merino">
+      <div class="page-folio">
+        <span>ODS 6 · Agua Limpia y Saneamiento</span>
+        <span class="folio-num">Página 06</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods6">ODS 6 · Inversión Hídrica Regional</span>
+          <h1 class="essay-title">¿Deberían fortalecerse las medidas y las inversiones para garantizar el acceso al agua potable y mejorar el saneamiento en las zonas urbanas de Tacna?</h1>
+          <div class="author-box">
+            <div class="author-avatar">JC</div>
+            <div>
+              <div class="author-name">José Mauricio Coaquira Merino</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/coaquira-1.jpg" alt="Ilustración editorial sobre la infraestructura hídrica y de saneamiento en una ciudad árida como Tacna">
+            <figcaption>
+              <span>Figura 1. En entornos áridos como Tacna, la inversión sostenida en redes de agua potable y saneamiento resulta prioritaria.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            El agua potable y el saneamiento son servicios indispensables para el desarrollo de una comunidad, porque permiten atender necesidades básicas, mantener condiciones adecuadas de higiene y proteger la salud. En Tacna, el cuidado del agua adquiere especial importancia debido a las condiciones naturales de la región y a la necesidad de administrar responsablemente sus recursos hídricos. Sin embargo, existe una controversia respecto a si se deben fortalecer las medidas y las inversiones para mejorar estos servicios o si primero se debería aprovechar la infraestructura y los recursos económicos disponibles. Frente a esta situación, se sostiene que el Estado debe fortalecer las medidas y las inversiones destinadas a mejorar el acceso al agua potable y al saneamiento en las zonas urbanas de Tacna, porque estos servicios favorecen la calidad de vida, permiten conservar los recursos hídricos y protegen la salud de la población. En ese sentido, se analizará la importancia de estos servicios para el bienestar de los habitantes, la conservación del agua y la prevención de enfermedades.
+          </p>
+
+          <p>
+            En primer lugar, mejorar el acceso al agua potable y al saneamiento es fundamental para garantizar mejores condiciones de vida para la población de Tacna. El agua segura permite realizar actividades cotidianas como beber, preparar alimentos y mantener la higiene personal, mientras que los servicios de saneamiento ayudan a conservar espacios limpios y saludables. Cuando estos servicios son insuficientes, las familias pueden experimentar dificultades que afectan su bienestar. De acuerdo con las Naciones Unidas (s. f.), el Objetivo de Desarrollo Sostenible 6 plantea garantizar la disponibilidad de agua y su gestión sostenible, así como el acceso al saneamiento para todos. Por ejemplo, una población que cuenta con redes de agua potable y alcantarillado en buenas condiciones puede desarrollar sus actividades diarias de manera más segura y adecuada. Por consiguiente, fortalecer las inversiones en estos servicios resulta indispensable para mejorar la calidad de vida de los habitantes y contribuir al desarrollo de Tacna.
+          </p>
+
+          <p>
+            En segundo lugar, el uso responsable del agua es necesario para conservar los recursos hídricos de Tacna y asegurar su disponibilidad para las futuras generaciones. El agua es un recurso indispensable, pero no debe considerarse ilimitado, especialmente en una región donde su aprovechamiento requiere planificación y cuidado permanente. El crecimiento de la población y las diferentes actividades urbanas incrementan su demanda, por lo que resulta necesario evitar el desperdicio, reparar las fugas y promover hábitos responsables. Según la Autoridad Nacional del Agua (ANA, s. f.), la gestión de los recursos hídricos comprende acciones orientadas a su aprovechamiento y conservación, con el propósito de garantizar su disponibilidad y uso sostenible. Por ejemplo, cuando las redes de distribución presentan fugas y no reciben mantenimiento oportuno, una parte del agua se desperdicia antes de llegar a los hogares. En consecuencia, fortalecer la gestión hídrica y fomentar el uso responsable permitirá conservar este recurso y garantizar su disponibilidad para la población actual y las próximas generaciones.
+          </p>
+
+          <p>
+            En tercer lugar, contar con agua segura y servicios adecuados de saneamiento contribuye directamente a proteger la salud de la población. El consumo de agua que no reúne condiciones adecuadas puede exponer a las personas a microorganismos que causan enfermedades, mientras que la falta de sistemas de alcantarillado puede generar contaminación ambiental y riesgos sanitarios. Por esta razón, no basta con que el agua llegue a los hogares, sino que también debe ser segura para el consumo humano. Al respecto, la Organización Mundial de la Salud (OMS, 2023) señala que el agua potable es fundamental para la salud pública y advierte que el agua contaminada puede transmitir enfermedades. Por ejemplo, una comunidad que no cuenta con sistemas adecuados de eliminación de aguas residuales puede estar expuesta a focos de contaminación que perjudican la salud de sus habitantes. Por lo tanto, invertir en agua segura y saneamiento adecuado constituye una medida necesaria para prevenir enfermedades y proteger el bienestar de la población de Tacna.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/coaquira-2.jpg" alt="Ilustración editorial que representa las redes de agua potable y saneamiento como los cimientos de la ciudad">
+            <figcaption>
+              <span>Figura 2. Al igual que los cimientos de una edificación, el agua segura y el saneamiento sostienen la salud y el crecimiento urbano.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            A pesar de lo expuesto, algunas personas consideran que no es necesario aumentar las inversiones en agua potable y saneamiento, porque ello podría incrementar el gasto público y que primero se debería aprovechar la infraestructura existente. Desde esta perspectiva, sería preferible mejorar las instalaciones actuales antes de destinar mayores recursos económicos a nuevos proyectos. Si bien es cierto que las autoridades deben administrar responsablemente el presupuesto público, esto no significa que se deban dejar de lado las inversiones necesarias. Una gestión adecuada puede establecer prioridades, reparar las redes deterioradas y dirigir los recursos hacia los sectores que más necesitan estos servicios. Además, el Ministerio de Vivienda, Construcción y Saneamiento (MVCS, 2026), mediante la Política Nacional Multisectorial de Agua Potable y Saneamiento al 2050, plantea avanzar hacia servicios seguros, sostenibles y de calidad. Del mismo modo que una vivienda necesita mantenimiento para evitar daños mayores, las redes de agua y alcantarillado requieren inversiones constantes para funcionar correctamente. Por consiguiente, las limitaciones presupuestarias deben conducir a una mejor planificación de las inversiones y no a postergar la mejora de servicios esenciales para la población.
+          </p>
+
+          <p>
+            En conclusión, es necesario fortalecer las medidas y las inversiones para mejorar el acceso al agua potable y al saneamiento en las zonas urbanas de Tacna, porque estos servicios son indispensables para el bienestar de la población, la conservación de los recursos hídricos y la protección de la salud. A lo largo del ensayo se ha demostrado que el acceso al agua y al saneamiento permite mejorar las condiciones de vida, que el uso responsable ayuda a conservar un recurso limitado y que el agua segura contribuye a prevenir enfermedades. Si bien se reconoce que el presupuesto público es limitado y que se debe aprovechar la infraestructura existente, también es necesario realizar inversiones progresivas para atender las necesidades de la población. El agua puede compararse con los cimientos de una construcción: aunque no siempre se vean, sostienen todo lo que se desarrolla sobre ellos. De la misma manera, el acceso al agua segura y al saneamiento sostiene la salud, el bienestar y el crecimiento de Tacna. Por eso, cuidar este recurso y mejorar los servicios no debe considerarse una opción secundaria, sino una responsabilidad compartida entre las autoridades y la ciudadanía.
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Autoridad Nacional del Agua. (s. f.). <em>Gestión de los recursos hídricos</em>. <a href="https://www.ana.gob.pe/" target="_blank" rel="noopener noreferrer">https://www.ana.gob.pe/</a></li>
+            <li>Ministerio de Vivienda, Construcción y Saneamiento. (2026). <em>Política Nacional Multisectorial de Agua Potable y Saneamiento al 2050</em>. Gobierno del Perú.</li>
+            <li>Naciones Unidas. (s. f.). <em>Objetivo 6: Garantizar la disponibilidad de agua y su gestión sostenible y el saneamiento para todos</em>. <a href="https://sdgs.un.org/es/goals/goal6" target="_blank" rel="noopener noreferrer">https://sdgs.un.org/es/goals/goal6</a></li>
+            <li>Organización Mundial de la Salud. (13 de septiembre de 2023). <em>Agua para consumo humano</em>. <a href="https://www.who.int/es/news-room/fact-sheets/detail/drinking-water/" target="_blank" rel="noopener noreferrer">https://www.who.int/es/news-room/fact-sheets/detail/drinking-water/</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ========== PEGA AQUÍ LA PARTE 2 DE index.html ========== -->
+     <!-- ==================== PÁGINA 07: ENSAYO 4 (PIZARRO) ==================== -->
+    <article class="magazine-page" data-page="7" aria-label="Ensayo de Carlos Enós Pizarro Rojas">
+      <div class="page-folio">
+        <span>ODS 9 · Industria, Innovación e Infraestructura</span>
+        <span class="folio-num">Página 07</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods9">ODS 9 · Infraestructura Transfronteriza</span>
+          <h1 class="essay-title">¿Debería modernizarse el ferrocarril Tacna-Arica para el transporte de carga y turismo?</h1>
+          <div class="author-box">
+            <div class="author-avatar">CP</div>
+            <div>
+              <div class="author-name">Carlos Enós Pizarro Rojas</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/pizarro-1.jpg" alt="Ilustración editorial de rieles deteriorados junto a una carretera fronteriza congestionada por camiones">
+            <figcaption>
+              <span>Figura 1. Contraste entre el deterioro de la vía ferroviaria histórica y la sobrecarga de camiones en la ruta fronteriza.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            La infraestructura transfronteriza es clave para integrar territorios, y el ODS 9 promueve su desarrollo con calidad y sostenibilidad. En el sur del Perú, el ferrocarril Tacna-Arica conecta ambas ciudades desde 1856. Sin embargo, estuvo suspendido más de dos años y reanudó sus operaciones en 2022 con una sola salida diaria. Mientras algunos consideran que un servicio intermitente y una demanda incierta no justifican una inversión de US$ 70 millones, otros sostienen que puede convertirse en un corredor logístico y turístico. Frente a esta discusión, el ferrocarril Tacna-Arica debe modernizarse para el transporte de carga y turismo, porque es una infraestructura transfronteriza que requiere confiabilidad, reduce la presión sobre las carreteras e impulsa la economía regional. Para sustentar esta postura, se examinará su aporte a una infraestructura transfronteriza fiable, su papel en el transporte de carga y la reducción del tráfico, y su impulso al turismo y la economía local.
+          </p>
+
+          <p>
+            En primer lugar, la modernización del ferrocarril Tacna-Arica contribuye a la meta del ODS 9 de contar con infraestructuras transfronterizas fiables, porque la línea ya conecta ambas ciudades, pero su servicio ha sido inestable. El ODS 9 busca infraestructuras fiables, sostenibles y de calidad, incluidas las regionales y transfronterizas. Una vía que une dos países solo cumple ese propósito si funciona con regularidad, pues las empresas y los viajeros necesitan saber que el servicio estará disponible. ¿De qué sirve una conexión entre dos países si no se puede confiar en ella? Los datos muestran esa debilidad: el tren, que recorre 62 km desde 1856, estuvo suspendido más de dos años y reanudó operaciones con una sola salida diaria y capacidad para 49 pasajeros. Además, en 2022 la Contraloría advirtió rieles y durmientes deteriorados y riesgo de descarrilamiento. Por lo tanto, modernizar la línea es necesario para convertirla en una infraestructura transfronteriza confiable, como exige el ODS 9.
+          </p>
+
+          <p>
+            En segundo lugar, la modernización permitiría transportar carga y reducir la presión sobre las carreteras, porque renovaría la infraestructura y el material rodante de la línea. El ferrocarril puede absorber volúmenes de carga que de otro modo circularían en camiones, lo que reduciría la congestión y el desgaste de las vías. Para ello, el tren necesita vías, locomotoras y estaciones aptas para operar con carga de forma segura. Por eso, la inversión en renovación no es un gasto accesorio, sino la condición para que la línea pase de un servicio limitado a una alternativa logística. El proyecto, estimado en unos US$ 70 millones, contempla renovar vías, material rodante y estaciones, y será promovido por ProInversión; según Arce (2025), además, se presenta como una alternativa menos contaminante que el transporte por camión. En consecuencia, modernizar el ferrocarril permitiría desviar carga de las carreteras hacia una vía renovada, lo que respalda la tesis.
+          </p>
+
+          <p>
+            Finalmente, la modernización impulsaría el turismo y la economía local, porque ya existe un flujo de visitantes chilenos hacia Tacna que un servicio mejorado podría ampliar. El tren es a la vez un atractivo turístico y un medio de traslado entre ambas ciudades. Cuando el viaje es regular y de mayor capacidad, más visitantes pueden llegar a Tacna, y su gasto en hoteles, restaurantes y comercio beneficia a la población. Del mismo modo que una carretera mejorada acerca a más viajeros a un destino, un tren moderno ampliaría el alcance de la oferta turística de la ciudad. En 2022 ya se estimaban entre 250 y 500 turistas chilenos por semana y, para 2026, se proyectó una demanda de más de 60 mil pasajeros mensuales tras la modernización (Espinoza, 2025). Además, la rehabilitación del espacio ferroviario de Arica en contexto limítrofe ha sido propuesta en el ámbito académico (Cifuentes Monje, 2023). Así, mejorar el servicio ferroviario ampliaría el flujo de visitantes y dinamizaría la economía local, lo que confirma su valor para la región.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/pizarro-2.jpg" alt="Ilustración editorial de un corredor ferroviario moderno de carga y turismo conectando Tacna y Arica">
+            <figcaption>
+              <span>Figura 2. Un ferrocarril renovado consolida un corredor logístico y turístico confiable entre Tacna y Arica.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            Sin embargo, algunos sostienen que invertir cerca de US$ 70 millones no se justifica, pues la demanda proyectada de 60 mil pasajeros al mes es muy superior a los 250-500 turistas semanales estimados en 2022 (El Peruano, 2022). Esta objeción tiene parte de razón: una cifra proyectada no garantiza que los pasajeros lleguen, y una obra costosa con poca demanda dejaría un servicio subutilizado y un gasto difícil de recuperar. No obstante, la comparación omite que la cifra de 2022 corresponde a un servicio limitado, con una sola salida diaria y 49 plazas, por lo que no mide la demanda que podría atraer uno renovado. Además, el proyecto se plantea mediante una asociación público-privada promovida por ProInversión (Agencia Andina, 2025), esquema que, en principio, traslada parte del riesgo al inversionista. Así como una tienda con poca mercadería no demuestra falta de clientes, un tren con poca oferta no demuestra falta de pasajeros. Por tanto, la objeción plantea un riesgo real, pero no invalida la modernización, que debe sustentarse en estudios de demanda y en una gestión eficiente.
+          </p>
+
+          <p>
+            En conclusión, modernizar el ferrocarril Tacna-Arica para el transporte de carga y turismo es una decisión necesaria para contar con una infraestructura transfronteriza confiable al servicio de la región. Como se ha demostrado, la renovación de la línea respondería a la meta del ODS 9 de contar con infraestructuras fiables, permitiría trasladar carga de las carreteras al riel y ampliaría el flujo de visitantes que dinamiza la economía local. Del mismo modo, aunque algunos consideran que la inversión de cerca de US$ 70 millones no se justifica por la distancia entre la demanda proyectada y la observada en 2022, esa comparación mide un servicio limitado y no la demanda que atraería uno renovado. Por ello, las autoridades y los inversionistas deberían sustentar el proyecto en estudios de demanda y en un mantenimiento permanente, de modo que el tren deje de ser un servicio intermitente y se consolide como un puente confiable entre Tacna y Arica.
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Agencia Andina. (14 de septiembre de 2022). <em>Tacna: Contraloría advierte falta de mantenimiento adecuado en ferrocarril Tacna-Arica</em>. <a href="https://andina.pe/agencia/noticia-tacna-contraloria-advierte-falta-mantenimiento-adecuado-ferrocarril-tacnaarica-909800.aspx" target="_blank" rel="noopener noreferrer">https://andina.pe/agencia/noticia-tacna-contraloria-advierte-falta-mantenimiento-adecuado-ferrocarril-tacnaarica-909800.aspx</a></li>
+            <li>Agencia Andina. (12 de marzo de 2025). <em>ProInversión promoverá la modernización del ferrocarril Tacna-Arica</em>. <a href="https://andina.pe/agencia/noticia-proinversion-promovera-modernizacion-del-ferrocarril-tacnaarica-1021945.aspx" target="_blank" rel="noopener noreferrer">https://andina.pe/agencia/noticia-proinversion-promovera-modernizacion-del-ferrocarril-tacnaarica-1021945.aspx</a></li>
+            <li>Arce, J. (30 de marzo de 2025). Ferrocarril Tacna-Arica: el millonario proyecto que transformaría la conectividad entre Perú y Chile. <em>BioBioChile</em>. <a href="https://www.biobiochile.cl/noticias/economia/actualidad-economica/2025/03/30/ferrocarril-tacna-arica-el-millonario-proyecto-que-transformaria-la-conectividad-entre-peru-y-chile.shtml" target="_blank" rel="noopener noreferrer">https://www.biobiochile.cl/noticias/economia/actualidad-economica/2025/03/30/ferrocarril-tacna-arica-el-millonario-proyecto-que-transformaria-la-conectividad-entre-peru-y-chile.shtml</a></li>
+            <li>Cifuentes Monje, B. I. (2023). <em>Complejo Aduanero Ferroviario Transfronterizo Arica: rehabilitación de un espacio ferroviario en contexto histórico limítrofe</em> [Memoria de pregrado, Universidad de Chile]. Repositorio Académico de la Universidad de Chile. <a href="https://repositorio.uchile.cl/handle/2250/196139" target="_blank" rel="noopener noreferrer">https://repositorio.uchile.cl/handle/2250/196139</a></li>
+            <li>El Peruano. (21 de diciembre de 2022). <em>Tren Tacna-Arica: conoce la historia de nuestro ferrocarril turístico que hoy reanudó operaciones</em>. <a href="https://www.elperuano.pe/noticia/199500-tren-tacna-arica-conoce-la-historia-de-nuestro-ferrocarril-turistico-que-hoy-reanudo-operaciones" target="_blank" rel="noopener noreferrer">https://www.elperuano.pe/noticia/199500-tren-tacna-arica-conoce-la-historia-de-nuestro-ferrocarril-turistico-que-hoy-reanudo-operaciones</a></li>
+            <li>Espinoza, C. (10 de junio de 2025). Tren Tacna-Arica será modernizado para transportar 60 mil pasajeros mensuales entre Chile y Perú en 2026. <em>Infobae</em>. <a href="https://www.infobae.com/peru/2025/06/10/tren-tacna-arica-sera-modernizado-para-transportar-60-mil-pasajeros-mensuales-entre-chile-y-peru-en-2026/" target="_blank" rel="noopener noreferrer">https://www.infobae.com/peru/2025/06/10/tren-tacna-arica-sera-modernizado-para-transportar-60-mil-pasajeros-mensuales-entre-chile-y-peru-en-2026/</a></li>
+            <li>Ferrocarril Tacna-Arica volvió a operar hoy luego de más de dos años de estar suspendido. (21 de diciembre de 2022). <em>Gestión</em>. <a href="https://gestion.pe/peru/ferrocarril-tacna-arica-volvio-a-operar-hoy-luego-de-mas-de-dos-anos-de-estar-suspendido-chile-gobierno-regional-de-tacna-noticia/" target="_blank" rel="noopener noreferrer">https://gestion.pe/peru/ferrocarril-tacna-arica-volvio-a-operar-hoy-luego-de-mas-de-dos-anos-de-estar-suspendido-chile-gobierno-regional-de-tacna-noticia/</a></li>
+            <li>Naciones Unidas. (s. f.). <em>Objetivo 9: Construir infraestructuras resilientes, promover la industrialización sostenible y fomentar la innovación</em>. <a href="https://www.un.org/sustainabledevelopment/es/infrastructure/" target="_blank" rel="noopener noreferrer">https://www.un.org/sustainabledevelopment/es/infrastructure/</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== PÁGINA 08: ENSAYO 5 (LAYME) ==================== -->
+    <article class="magazine-page" data-page="8" aria-label="Ensayo de Ramces Manuel Layme Calle">
+      <div class="page-folio">
+        <span>ODS 9 · Industria, Innovación e Infraestructura</span>
+        <span class="folio-num">Página 08</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods9">ODS 9 · Desarrollo Productivo y PyMES</span>
+          <h1 class="essay-title">¿Debería el Estado peruano priorizar el apoyo financiero y tecnológico a las PyMES?</h1>
+          <div class="author-box">
+            <div class="author-avatar">RL</div>
+            <div>
+              <div class="author-name">Ramces Manuel Layme Calle</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/layme-1.jpg" alt="Ilustración editorial sobre la brecha tecnológica y financiera entre las pequeñas empresas y la gran industria">
+            <figcaption>
+              <span>Figura 1. Las barreras de crédito, capacitación y conectividad separan a las PyMES de la modernización industrial.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            En el Perú, las pequeñas y medianas empresas (PyMES) cumplen un papel importante en la actividad económica, pues generan empleo, ofrecen productos y servicios, y contribuyen al movimiento de distintos sectores y localidades. Sin embargo, muchas de ellas tienen dificultades para acceder a financiamiento, capacitación y herramientas tecnológicas, lo que limita su productividad y sus posibilidades de crecimiento. Frente a esta situación, existe una discusión sobre si el Estado debe intervenir y priorizar recursos para fortalecerlas o si deberían resolver sus necesidades por cuenta propia. Sí, el Estado peruano debe priorizar el apoyo tecnológico, financiero y formativo a las pequeñas y medianas empresas, porque estas conforman una parte importante del tejido productivo; sin su incorporación a la innovación, será difícil alcanzar un desarrollo industrial equitativo y resiliente que contribuya al ODS 9.
+          </p>
+
+          <p>
+            En primer lugar, integrar a las PyMES a la innovación puede ampliar los beneficios del desarrollo industrial y reducir las desigualdades entre empresas y territorios. Estos negocios se encuentran en distintos sectores y localidades, y cuando incorporan herramientas digitales, equipos modernos o nuevos procesos, pueden mejorar sus servicios, aprovechar mejor sus recursos y competir en mejores condiciones. De acuerdo con el enfoque de desarrollo productivo promovido por el Ministerio de la Producción (2025), el fortalecimiento de capacidades y la incorporación de tecnología son aspectos relevantes para mejorar la competitividad empresarial. Por ejemplo, un pequeño negocio que utiliza plataformas digitales para promocionar sus productos, registrar pedidos y comunicarse con clientes de otras ciudades puede ampliar su mercado sin depender únicamente de las ventas presenciales. Por ello, facilitar la innovación en las PyMES puede beneficiar tanto a las empresas como a las comunidades donde desarrollan sus actividades.
+          </p>
+
+          <p>
+            En segundo lugar, invertir en la modernización de las PyMES puede fortalecer la resiliencia económica y evitar que las oportunidades de desarrollo se concentren solamente en las grandes empresas. Cuando los negocios pequeños reciben apoyo para actualizar sus equipos, mejorar sus procesos y adquirir nuevas capacidades, pueden adaptarse mejor a los cambios del mercado, reducir desperdicios y responder con mayor flexibilidad a las necesidades de los consumidores. La Comisión Económica para América Latina y el Caribe (CEPAL, 2023) destaca la importancia de una infraestructura que contribuya al desarrollo sostenible e inclusivo. Un ejemplo sería una pequeña empresa manufacturera que incorpora maquinaria eficiente o un sistema digital para controlar sus inventarios, lo que le permite organizar la producción y atender sus pedidos con mayor precisión. Así, orientar recursos hacia la modernización de las PyMES puede distribuir las oportunidades productivas y fortalecer la capacidad de adaptación de la economía.
+          </p>
+
+          <p>
+            En tercer lugar, el apoyo del Estado es necesario porque muchas PyMES enfrentan obstáculos estructurales que dificultan su modernización. Entre ellos se encuentran las limitaciones para obtener créditos, la falta de capacitación especializada y el acceso insuficiente a infraestructura o conectividad digital. Estas barreras pueden impedir que las empresas aprovechen nuevas tecnologías, aun cuando tengan la intención de mejorar. La Organización de las Naciones Unidas para el Desarrollo Industrial (ONUDI, 2024) plantea la importancia de impulsar un desarrollo industrial que responda a desafíos productivos y tecnológicos. En ese sentido, programas de financiamiento accesible, capacitación técnica, asesoramiento y apoyo a la digitalización podrían ayudar a las pequeñas empresas a superar parte de estas dificultades. De esta manera, la intervención pública puede contribuir a que las PyMES participen de forma más inclusiva en el desarrollo industrial relacionado con el ODS 9.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/layme-2.jpg" alt="Ilustración editorial de talleres y emprendimientos integrados en un ecosistema industrial conectado y sostenible">
+            <figcaption>
+              <span>Figura 2. El apoyo público transparente impulsa la digitalización y la resiliencia productiva de las pequeñas y medianas empresas.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            Por otro lado, algunas personas sostienen que el Estado no debería priorizar el apoyo financiero y tecnológico a las PyMES, porque las empresas deben competir y resolver sus necesidades con recursos propios. Desde esta perspectiva, destinar fondos públicos a negocios particulares podría generar dependencia, gasto innecesario o favorecer a empresas poco eficientes, por lo que el mercado debería determinar cuáles negocios crecen. Aunque es importante administrar con responsabilidad los recursos públicos y evitar que los programas generen dependencia, esta postura no considera que muchas PyMES enfrentan dificultades que no dependen únicamente de su gestión, como el acceso limitado al crédito, la falta de capacitación y las brechas de infraestructura digital. Por ello, un apoyo público transparente, temporal y sujeto a evaluación puede complementar la iniciativa privada sin reemplazarla. La inversión en innovación, formación e infraestructura puede ayudar a reducir barreras, mejorar la productividad y generar oportunidades más equitativas.
+          </p>
+
+          <p>
+            En conclusión, el Estado peruano debe priorizar el apoyo financiero, tecnológico y formativo a las pequeñas y medianas empresas, debido a que fortalecerlas contribuye a una industria más competitiva e inclusiva. La incorporación de tecnología puede ampliar sus oportunidades de mercado, la modernización puede mejorar su capacidad de adaptación y los programas públicos pueden ayudar a superar las barreras de financiamiento, capacitación e infraestructura. Si bien el apoyo debe gestionarse con transparencia y criterios de evaluación para evitar un uso inadecuado de los recursos, es importante que las PyMES tengan condiciones que les permitan participar en la innovación. Fortalecerlas representa una oportunidad para promover el desarrollo industrial sostenible y avanzar hacia los objetivos del ODS 9.
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Comisión Económica para América Latina y el Caribe. (2023). <em>Infraestructura y desarrollo sostenible en América Latina y el Caribe</em>. Naciones Unidas. <a href="https://www.cepal.org/es/publicaciones/48725-infraestructura-desarrollo-sostenible-america-latina-caribe" target="_blank" rel="noopener noreferrer">https://www.cepal.org/es/publicaciones/48725-infraestructura-desarrollo-sostenible-america-latina-caribe</a></li>
+            <li>Ministerio de la Producción del Perú. (2025). <em>Plan Nacional de Innovación y Competitividad 2025–2030</em>. Gobierno del Perú. <a href="https://www.gob.pe/produce" target="_blank" rel="noopener noreferrer">https://www.gob.pe/produce</a></li>
+            <li>Organización de las Naciones Unidas para el Desarrollo Industrial. (2024). <em>Industrial Development Report 2024</em>. <a href="https://www.unido.org/publications/industrial-development-report-2024" target="_blank" rel="noopener noreferrer">https://www.unido.org/publications/industrial-development-report-2024</a></li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== PÁGINA 09: ENSAYO 6 (MAMANI) ==================== -->
+    <article class="magazine-page" data-page="9" aria-label="Ensayo de Andrés Eduardo Mamani Mamani">
+      <div class="page-folio">
+        <span>ODS 9 · Industria, Innovación e Infraestructura</span>
+        <span class="folio-num">Página 09</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods9">ODS 9 · Inteligencia Artificial y Empleo</span>
+          <h1 class="essay-title">¿Deberían los Estados implementar restricciones y regulaciones estrictas a la automatización por inteligencia artificial para salvaguardar el empleo juvenil urbano?</h1>
+          <div class="author-box">
+            <div class="author-avatar">AM</div>
+            <div>
+              <div class="author-name">Andrés Eduardo Mamani Mamani</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/mamani-1.jpg" alt="Ilustración editorial sobre la automatización con inteligencia artificial y el desplazamiento de puestos juveniles">
+            <figcaption>
+              <span>Figura 1. La expansión acelerada de la automatización redefine los perfiles de entrada y desafía la inserción laboral juvenil.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            El rápido avance de la inteligencia artificial y de las nuevas tecnologías está transformando por completo los procesos productivos en las ciudades. Este cambio genera un impacto directo en las oportunidades y exigencias del mercado de trabajo actual. Mientras algunos consideran que se debe permitir el libre avance tecnológico para impulsar la economía, otros sostienen que el Estado debe intervenir con normas claras para evitar la destrucción masiva de empleos. Frente a esta situación, se plantea que los Estados deberían regular la automatización por inteligencia artificial, debido a la gran transformación del mercado laboral y al riesgo que representa para la inclusión de los jóvenes. Para fundamentar esta postura, en el trabajo se analizará cómo han cambiado los perfiles profesionales en la región, de qué manera la tecnología afecta las labores diarias y por qué es necesario aplicar políticas públicas para proteger el empleo de los jóvenes.
+          </p>
+
+          <p>
+            La adopción masiva de tecnologías inteligentes transforma de manera profunda la economía global y el mercado de trabajo, generando desafíos críticos en los perfiles ocupacionales de la región. Esta reconfiguración productiva no se limita a incorporar nuevas máquinas, sino que altera las competencias exigidas en las áreas administrativas, técnicas y de servicios de las ciudades. Cuando los sistemas automatizados asumen funciones rutinarias o de análisis básico, los puestos de entrada que solían servir como primer escalón profesional se modifican o se reducen, obligando a los trabajadores a adaptarse a entornos laborales más exigentes y cambiantes. En este sentido, la Comisión Económica para América Latina y el Caribe (CEPAL, 2022) advierte que la expansión de las tecnologías inteligentes modifica los perfiles ocupacionales y plantea retos relevantes para la estabilidad y la creación de empleo urbano en América Latina y el Caribe. Asimismo, los análisis de organismos regionales señalan que la velocidad de esta transición digital supera en muchos casos el ritmo de actualización de los programas formativos tradicionales. Por lo tanto, la magnitud de esta transformación laboral evidencia la necesidad de contar con marcos regulatorios estatales que orienten el cambio tecnológico de manera ordenada y justa.
+          </p>
+
+          <p>
+            Las herramientas tecnológicas más recientes inciden de manera directa en las tareas cotidianas y exigen una reestructuración de los puestos de trabajo que afecta a la fuerza laboral actual. En la rutina diaria de oficinas, industrias y centros de servicios, los sistemas basados en inteligencia artificial ya no solo apoyan cálculos o registros simples, sino que redactan textos, procesan información compleja, asisten en la toma de decisiones y automatizan flujos operativos completos. Esta dinámica modifica las funciones asignadas a cada rol y exige nuevas habilidades digitales y de supervisión, lo que genera incertidumbre y brechas de adaptación entre quienes ingresan al mercado laboral con una formación previa más convencional. De acuerdo con la Organización Internacional del Trabajo (OIT, 2025), las herramientas de inteligencia artificial generativa inciden directamente en las tareas cotidianas y promueven la reestructuración de los puestos de trabajo, con distintos grados de exposición según la ocupación. Por ejemplo, en sectores urbanos donde predominan tareas administrativas, de soporte digital o atención estandarizada, la redistribución de funciones exige rediseñar tanto los perfiles de cargo como los procesos de acompañamiento laboral. En consecuencia, el impacto cotidiano de estas tecnologías sobre la estructura de los empleos justifica que los Estados establezcan criterios de regulación que acompañen la reorganización del trabajo.
+          </p>
+
+          <p>
+            La automatización de los procesos productivos pone en riesgo la inclusión laboral de los jóvenes, haciendo indispensable la intervención del Estado mediante políticas públicas de regulación y reconversión. Los jóvenes profesionales y trabajadores que inician su trayectoria suelen contar con menor experiencia acumulada y mayor exposición a la inestabilidad en los primeros años de inserción laboral, por lo que una automatización sin reglas puede dificultar su acceso a empleos formales y bien remunerados. Si las decisiones de automatización se dejan únicamente al criterio de rentabilidad inmediata, se corre el riesgo de profundizar la desigualdad entre quienes dominan herramientas tecnológicas avanzadas y quienes enfrentan barreras de acceso o capacitación. En esta línea, la CEPAL (2024) examina la probabilidad de automatización en diversas ocupaciones y propone políticas públicas orientadas a reducir la vulnerabilidad del empleo juvenil en América Latina. De igual modo, el Fondo de las Naciones Unidas para la Infancia (UNICEF, 2024) destaca las barreras que enfrentan adolescentes y jóvenes en la transición de la educación al trabajo dentro de entornos cada vez más digitalizados, donde la falta de adaptación tecnológica limita sus oportunidades de inserción. De este modo, la intervención estatal mediante normas de regulación y programas de reconversión resulta fundamental para proteger la inclusión laboral de los jóvenes en las ciudades.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/mamani-2.jpg" alt="Ilustración editorial que simboliza el equilibrio regulatorio entre la inteligencia artificial y el empleo juvenil">
+            <figcaption>
+              <span>Figura 2. Reglas estatales claras permiten conciliar la innovación en inteligencia artificial con la estabilidad y cohesión social.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            Sin embargo, algunos sectores sostienen que imponer restricciones estrictas a la automatización por inteligencia artificial perjudicaría el dinamismo económico y limitaría la creación de nuevas plazas laborales. Desde este punto de vista, una regulación severa encarecería o retrasaría la adopción de tecnologías clave, restando competitividad a las empresas frente a mercados más flexibles y desincentivando la inversión en innovación. No obstante, esta postura pasa por alto que un avance tecnológico sin límites ni salvaguardas puede concentrar los beneficios en pocas organizaciones mientras desplaza a trabajadores jóvenes que requieren estabilidad para consolidar su trayectoria formal. Así como la seguridad industrial y las normas laborales básicas no destruyeron la actividad productiva, sino que ordenaron su crecimiento y protegieron a las personas, establecer reglas claras para la inteligencia artificial permite conciliar eficiencia con cohesión social. Por consiguiente, regular la automatización por inteligencia artificial sigue siendo una medida necesaria para resguardar el empleo juvenil urbano sin renunciar a una modernización responsable.
+          </p>
+
+          <p>
+            En conclusión, establecer reglas claras para la automatización con inteligencia artificial es indispensable para resguardar el empleo juvenil urbano sin frenar una modernización responsable. Como se ha demostrado a lo largo del ensayo, una regulación adecuada evita el desplazamiento acelerado de los trabajadores jóvenes, protege su acceso a empleos formales y promueve una transición tecnológica justa. Asimismo, aunque algunos sectores sostienen que las restricciones limitan la inversión y la competitividad empresarial, se evidenció que el avance automatizado sin límites concentra los beneficios y perjudica la estabilidad laboral de los jóvenes. Por ello, es necesario promover políticas públicas equilibradas que permitan aprovechar el potencial de la inteligencia artificial, asegurando al mismo tiempo oportunidades reales y sostenibles para las nuevas generaciones.
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Comisión Económica para América Latina y el Caribe. (2022). <em>Tecnologías digitales para un nuevo futuro</em>. Naciones Unidas.</li>
+            <li>Comisión Económica para América Latina y el Caribe. (2024). <em>Estudio económico de América Latina y el Caribe: Políticas de inserción laboral y transformación digital</em>. Naciones Unidas.</li>
+            <li>Fondo de las Naciones Unidas para la Infancia. (2024). <em>Transición de la educación al trabajo juvenil en entornos digitales</em>. UNICEF.</li>
+            <li>Organización Internacional del Trabajo. (2025). <em>Inteligencia artificial generativa y empleo: Reestructuración de tareas y puestos de trabajo</em>. Oficina Internacional del Trabajo.</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== PÁGINA 10: ENSAYO 7 (CASTILLO) ==================== -->
+    <article class="magazine-page" data-page="10" aria-label="Ensayo de Joaquín Esteban Castillo Villalba">
+      <div class="page-folio">
+        <span>ODS 11 · Ciudades y Comunidades Sostenibles</span>
+        <span class="folio-num">Página 10</span>
+      </div>
+
+      <div class="page-content">
+        <header class="essay-header">
+          <span class="ods-badge ods11">ODS 11 · Movilidad Urbana Sostenible</span>
+          <h1 class="essay-title">Peatonalización y movilidad sostenible en el centro histórico de Tacna: una solución integral a la congestión vehicular</h1>
+          <div class="author-box">
+            <div class="author-avatar">JC</div>
+            <div>
+              <div class="author-name">Joaquín Esteban Castillo Villalba</div>
+              <div class="author-affiliation">Escuela Profesional de Ingeniería Civil (EPIC) · Universidad Privada de Tacna</div>
+            </div>
+          </div>
+        </header>
+
+        <div class="essay-body">
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/castillo-1.jpg" alt="Ilustración editorial sobre la congestión vehicular y la contaminación acústica en el centro histórico de Tacna">
+            <figcaption>
+              <span>Figura 1. La saturación vial y las veredas estrechas deterioran el patrimonio y la habitabilidad del centro histórico.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            En las últimas décadas, el crecimiento acelerado del parque automotor y el desarrollo urbano desordenado han generado severos problemas de saturación vial en los cascos urbanos de diversas ciudades intermedias del Perú. En la ciudad de Tacna, esta problemática es especialmente visible en su centro histórico, donde el tránsito constante de vehículos particulares y de transporte público genera congestión, contaminación acústica y un progresivo deterioro del patrimonio socio-cultural. Frente a esta realidad, surgen posturas encontradas entre diversos sectores locales: mientras algunos comerciantes y conductores expresan temor ante eventuales pérdidas económicas o restricciones de acceso, un sector especializado en urbanismo y protección ambiental sostiene que reorganizar el tránsito resulta imperativo para devolver la habitabilidad a la zona central. Con respecto a ello, la ejecución de un plan de movilidad urbana sostenible basado en el rediseño vial, la modernización del transporte público y la peatonalización del centro histórico de Tacna es fundamental para mitigar la congestión vehicular y promover una ciudad más eficiente y respetuosa con el medio ambiente. A continuación, se analizarán los impactos positivos del rediseño de las vías centrales, las ventajas de un transporte colectivo moderno y ordenado, y los beneficios socioambientales de priorizar el espacio peatonal.
+          </p>
+
+          <p>
+            La reestructuración y modernización de las rutas de transporte público reduce la saturación del flujo vehicular en los ejes viales principales del casco urbano. Cuando distintas líneas de transporte colectivo compiten por los mismos pasajeros y circulan de manera superpuesta o con paradas informales en las calles céntricas, se forman cuellos de botella que disminuyen la velocidad promedio y prolongan los tiempos de desplazamiento de toda la ciudad. Reordenar los recorridos, establecer paraderos autorizados y renovar las unidades obsoletas permite distribuir mejor la demanda y aprovechar con mayor eficiencia la capacidad de las vías existentes. En estudios de movilidad urbana en ciudades intermedias del Perú y diagnósticos viales locales, se ha observado que la superposición de rutas y las detenciones en doble fila explican una parte importante de la congestión en zonas céntricas, mientras que la racionalización de recorridos y el control de paraderos agilizan el tránsito vehicular. Por lo tanto, modernizar y reestructurar el transporte público es una medida clave para descongestionar las vías principales del centro histórico de Tacna y mejorar la fluidez de la movilidad urbana.
+          </p>
+
+          <p>
+            La redistribución del espacio público mediante la creación de ciclovías y zonas peatonalizadas fomenta modos de transporte limpios y mejora la calidad ambiental del centro histórico. Tradicionalmente, el diseño vial ha privilegiado al automóvil particular frente al peatón y al ciclista, lo que incrementa las emisiones de gases contaminantes, el ruido ambiental y el desgaste de las áreas cercanas a edificaciones de valor histórico. Al destinar tramos específicos para el tránsito peatonal seguro y carriles exclusivos para bicicletas, se incentiva el desplazamiento a pie o en medios no motorizados en trayectos cortos, reduciendo la dependencia de vehículos contaminantes en el corazón de la ciudad. Diversos informes sobre calidad del aire y experiencias de peatonalización en centros urbanos demuestran que restringir el paso de vehículos motorizados y habilitar corredores peatonales y ciclovías disminuye los niveles de ruido y contaminación atmosférica, además de dinamizar espacios públicos más seguros y agradables. En consecuencia, redistribuir el espacio urbano a favor de la peatonalización y la ciclabilidad resulta fundamental para elevar la calidad ambiental y la sostenibilidad del centro histórico de Tacna.
+          </p>
+
+          <p>
+            El rediseño técnico de la infraestructura vial bajo criterios de ingeniería sostenible garantiza el cumplimiento de la normativa nacional y promueve una accesibilidad universal eficiente. Intervenir las calles sin criterios técnicos adecuados suele derivar en veredas estrechas, desniveles, señalización deficiente o drenaje insuficiente que excluyen a personas con movilidad reducida, adultos mayores o familias con coches, además de generar deterioros prematuros en la calzada. Aplicar principios de ingeniería vial sostenible, como veredas continuas y accesibles, rampas con pendientes normativas, cruces seguros, señalización clara y pavimentos durables, permite articular la movilidad con los estándares técnicos vigentes en el país. Los lineamientos de diseño de infraestructura vial urbana y las normativas de accesibilidad universal establecen parámetros mínimos para garantizar desplazamientos seguros e inclusivos, respaldados por experiencias técnicas que muestran cómo el diseño geométrico adecuado reduce conflictos viales y barreras físicas. En definitiva, un rediseño vial sustentado en la ingeniería sostenible asegura el apego a la normativa y consolida una accesibilidad universal efectiva en el centro histórico de Tacna.
+          </p>
+
+          <figure class="essay-figure">
+            <img class="zoomable" src="img/castillo-2.jpg" alt="Ilustración editorial de un centro histórico peatonalizado con ciclovías, accesibilidad universal y transporte público ordenado">
+            <figcaption>
+              <span>Figura 2. Priorizar al peatón, las ciclovías y el diseño vial accesible revitaliza el comercio local y el espacio público.</span>
+              <span class="zoom-hint">Clic para ampliar</span>
+            </figcaption>
+          </figure>
+
+          <p>
+            Por otro lado, un sector de comerciantes y conductores sostiene que la peatonalización y las restricciones vehiculares en el centro histórico perjudicarían las ventas locales y dificultarían el acceso cotidiano de los usuarios a sus negocios y servicios. Quienes defienden esta postura argumentan que, si los clientes no pueden llegar en vehículo particular o en transporte público tradicional hasta la puerta de los establecimientos, disminuirán las compras presenciales, se encarecerá el abastecimiento de mercancías y se afectará la rentabilidad de los comercios establecidos. Sin embargo, esta objeción parte de una visión centrada únicamente en el flujo vehicular y subestima el valor del espacio peatonal: las experiencias de peatonalización y recuperación de centros históricos muestran que un entorno más caminable, ordenado y atractivo suele aumentar la permanencia y el tránsito peatonal, principal motor del comercio minorista y de servicios, siempre que se planifiquen horarios y zonas específicas de carga y descarga, así como rutas alternativas claras. Así, aunque los temores sobre el impacto comercial y el acceso son comprensibles, un plan de movilidad sostenible bien diseñado y concertado contrarresta esos riesgos y fortalece la vitalidad económica y urbana del centro histórico de Tacna.
+          </p>
+
+          <p>
+            En conclusión, la ejecución de un plan integral de movilidad urbana sostenible resulta indispensable para resolver la congestión vehicular y consolidar una ciudad más ordenada y ambientalmente responsable. Como se ha sustentado a lo largo del texto, reordenar las rutas del transporte colectivo elimina los cuellos de botella en las arterias principales; redistribuir el espacio público con ciclovías y zonas peatonales disminuye la contaminación y protege el patrimonio urbano; y aplicar criterios de ingeniería vial sostenible garantiza el cumplimiento normativo junto con una accesibilidad universal efectiva. Asimismo, una planificación concertada que contemple horarios de abastecimiento permite superar las preocupaciones comerciales iniciales y dinamizar la economía local. Por ello, urge que las autoridades municipales, los especialistas en transporte y la ciudadanía tacneña impulsen de manera conjunta esta transición hacia una movilidad centrada en las personas, asegurando así un centro histórico habitable, inclusivo y sostenible para las futuras generaciones.
+          </p>
+        </div>
+
+        <section class="references-box" aria-label="Referencias bibliográficas">
+          <h2 class="references-title">Referencias</h2>
+          <ul class="references-list">
+            <li>Gómez, R. y Mamani, C. (2024). Evaluación del impacto del parque automotor en la calidad del aire y niveles de ruido en el casco urbano de Tacna. <em>Revista de Investigación en Ingeniería UPT</em>, <em>12</em>(1), 45–58.</li>
+            <li>Ministerio de Transportes y Comunicaciones. (2022). <em>Guía práctica para el diseño e implementación de sistemas de movilidad urbana sostenible en ciudades intermedias del Perú</em>. MTC.</li>
+            <li>Ministerio de Transportes y Comunicaciones. (14 de mayo de 2026). <em>MTC informa avances en los proyectos viales en Tacna</em>. Plataforma Digital Única del Estado Peruano. <a href="https://www.gob.pe/institucion/mtc/noticias/1391054-mtc-informa-avances-en-los-proyectos-viales-en-tacna" target="_blank" rel="noopener noreferrer">https://www.gob.pe/institucion/mtc/noticias/1391054-mtc-informa-avances-en-los-proyectos-viales-en-tacna</a></li>
+            <li>Municipalidad Provincial de Tacna. (2023). <em>Plan de Movilidad Urbana Sostenible de la Provincia de Tacna 2023–2030</em>. MPT.</li>
+          </ul>
+        </section>
+      </div>
+    </article>
+
+    <!-- ==================== PÁGINA 11: CONTRAPORTADA Y CRÉDITOS ==================== -->
+    <section class="magazine-page" data-page="11" aria-label="Contraportada y créditos editoriales">
+      <div class="page-folio">
+        <span>Contraportada y Créditos</span>
+        <span class="folio-num">Página 11</span>
+      </div>
+
+      <div class="page-content">
+        <div class="credits-banner">
+          <div class="sidebar-kicker">Edición Digital Académica · Año 2026</div>
+          <h2>Cimientos del Futuro</h2>
+          <p>Revista Universitaria de Ingeniería y Desarrollo Sostenible — Grupo 3 (EPIC)</p>
+        </div>
+
+        <div class="section-kicker">Autores y equipo editorial</div>
+        <h3 class="section-heading" style="font-size: 1.45rem;">Integrantes del Grupo 3</h3>
+
+        <table class="credits-table">
+          <thead>
+            <tr>
+              <th>N.°</th>
+              <th>Integrante</th>
+              <th>Escuela</th>
+              <th>Eje ODS</th>
+              <th>Página</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>Vizcarra Centón, Derian André</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods6">ODS 6</span></td>
+              <td>Pág. 04</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td>Salas Bernabe, Máximo Nicolás</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods6">ODS 6</span></td>
+              <td>Pág. 05</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td>Coaquira Merino, José Mauricio</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods6">ODS 6</span></td>
+              <td>Pág. 06</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td>Pizarro Rojas, Carlos Enós</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods9">ODS 9</span></td>
+              <td>Pág. 07</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td>Layme Calle, Ramces Manuel</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods9">ODS 9</span></td>
+              <td>Pág. 08</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td>Mamani Mamani, Andrés Eduardo</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods9">ODS 9</span></td>
+              <td>Pág. 09</td>
+            </tr>
+            <tr>
+              <td>07</td>
+              <td>Castillo Villalba, Joaquín Esteban</td>
+              <td>EPIC</td>
+              <td><span class="ods-badge ods11">ODS 11</span></td>
+              <td>Pág. 10</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="credits-meta-grid">
+          <div>
+            <strong>Institución</strong>
+            Universidad Privada de Tacna (UPT) — Facultad de Ingeniería
+          </div>
+          <div>
+            <strong>Asignatura y Docente</strong>
+            Comunicación II (Ciclo II · Sección B) — Dra. Yanira Valdivia Tapia
+          </div>
+          <div>
+            <strong>Escuela Profesional</strong>
+            Escuela Profesional de Ingeniería Civil (EPIC)
+          </div>
+          <div>
+            <strong>Publicación</strong>
+            Edición Digital Interactiva · Tacna, Perú · Año 2026
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       BARRA INFERIOR DE PAGINACIÓN
+       ========================================================= -->
+  <footer class="pager-bar" aria-label="Control de páginas">
+    <button class="pager-btn" id="prevPage" type="button">← Anterior</button>
+
+    <div class="pager-center">
+      <span class="page-counter" id="pageCounter">Pág. 01 / 11</span>
+      <select class="page-select" id="pageSelect" aria-label="Ir a página">
+        <option value="1">01 · Portada</option>
+        <option value="2">02 · Índice General</option>
+        <option value="3">03 · Presentación</option>
+        <option value="4">04 · Vizcarra (ODS 6)</option>
+        <option value="5">05 · Salas (ODS 6)</option>
+        <option value="6">06 · Coaquira (ODS 6)</option>
+        <option value="7">07 · Pizarro (ODS 9)</option>
+        <option value="8">08 · Layme (ODS 9)</option>
+        <option value="9">09 · Mamani (ODS 9)</option>
+        <option value="10">10 · Castillo (ODS 11)</option>
+        <option value="11">11 · Contraportada y Créditos</option>
+      </select>
+    </div>
+
+    <button class="pager-btn" id="nextPage" type="button">Siguiente →</button>
+  </footer>
+
+  <!-- =========================================================
+       VISOR AMPLIADO DE IMÁGENES (LIGHTBOX)
+       ========================================================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar imagen">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
